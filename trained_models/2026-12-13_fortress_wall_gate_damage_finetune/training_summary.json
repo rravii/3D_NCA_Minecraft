@@ -1,0 +1,79 @@
+{
+  "name": "fortress_wall_gate_Damage_Finetune",
+  "nbt": "artefact_nca/data/structs_dataset/nbts/fortress/fortress_wall_gate.nbt",
+  "epochs": 10000,
+  "finished": "2026-12-13T12:06:51",
+  "last_train_metrics": {
+    "loss": 0.7413724064826965,
+    "iou_loss": 0.1788123995065689,
+    "gradient_norm": 2.2650275230407715,
+    "rollout_steps": 57.0
+  },
+  "checkpoint_dir": "checkpoints/2026-12-13-10:42:21_fortress_wall_gate_Damage_Finetune",
+  "final_checkpoint": "checkpoints/2026-12-13-10:42:21_fortress_wall_gate_Damage_Finetune/checkpoints/final",
+  "eval": {
+    "48": {
+      "iou": 0.6972,
+      "iou_std": 0.0766,
+      "class_acc": 0.6248,
+      "fill_ratio": 0.737,
+      "dead": 0,
+      "per_seed_iou": [
+        0.701,
+        0.653,
+        0.628,
+        0.592,
+        0.829,
+        0.733,
+        0.763,
+        0.68
+      ]
+    },
+    "64": {
+      "iou": 0.95,
+      "iou_std": 0.0084,
+      "class_acc": 0.9061,
+      "fill_ratio": 1.005,
+      "dead": 0,
+      "per_seed_iou": [
+        0.953,
+        0.947,
+        0.955,
+        0.945,
+        0.959,
+        0.954,
+        0.932,
+        0.954
+      ]
+    },
+    "100": {
+      "iou": 0.9527,
+      "iou_std": 0.0095,
+      "class_acc": 0.9098,
+      "fill_ratio": 1.008,
+      "dead": 0,
+      "per_seed_iou": [
+        0.955,
+        0.959,
+        0.959,
+        0.951,
+        0.958,
+        0.953,
+        0.93,
+        0.956
+      ]
+    }
+  },
+  "damage_test": {
+    "radius": 6,
+    "grow_steps": 64,
+    "regrow_steps": 64,
+    "iou_before": 0.95,
+    "iou_damaged": 0.8317,
+    "iou_after": 0.9226,
+    "class_acc_before": 0.9061,
+    "class_acc_after": 0.8664,
+    "recovered": 0.768
+  },
+  "comparison_png": "nca_outputs/2026-12-13-10:42:21_fortress_wall_gate_Damage_Finetune/fortress_wall_gate_Damage_Finetune_comparison.png"
+}

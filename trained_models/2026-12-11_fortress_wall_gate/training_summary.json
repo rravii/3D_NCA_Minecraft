@@ -1,0 +1,69 @@
+{
+  "name": "fortress_wall_gate_From_Scratch",
+  "nbt": "artefact_nca/data/structs_dataset/nbts/fortress/fortress_wall_gate.nbt",
+  "epochs": 20000,
+  "finished": "2026-12-11T07:00:57",
+  "last_train_metrics": {
+    "loss": 0.24962569773197174,
+    "iou_loss": 0.03183499723672867,
+    "gradient_norm": 4.0468363761901855,
+    "rollout_steps": 64.0
+  },
+  "checkpoint_dir": "checkpoints/2026-12-11-05:04:33_fortress_wall_gate_From_Scratch",
+  "final_checkpoint": "checkpoints/2026-12-11-05:04:33_fortress_wall_gate_From_Scratch/checkpoints/final",
+  "eval": {
+    "48": {
+      "iou": 0.8864,
+      "iou_std": 0.0276,
+      "class_acc": 0.8279,
+      "fill_ratio": 0.962,
+      "dead": 0,
+      "per_seed_iou": [
+        0.889,
+        0.929,
+        0.843,
+        0.898,
+        0.913,
+        0.861,
+        0.879,
+        0.88
+      ]
+    },
+    "64": {
+      "iou": 0.9659,
+      "iou_std": 0.0028,
+      "class_acc": 0.9356,
+      "fill_ratio": 1.013,
+      "dead": 0,
+      "per_seed_iou": [
+        0.967,
+        0.967,
+        0.965,
+        0.972,
+        0.966,
+        0.965,
+        0.964,
+        0.962
+      ]
+    },
+    "100": {
+      "iou": 0.9669,
+      "iou_std": 0.0026,
+      "class_acc": 0.9345,
+      "fill_ratio": 1.01,
+      "dead": 0,
+      "per_seed_iou": [
+        0.967,
+        0.97,
+        0.966,
+        0.971,
+        0.967,
+        0.964,
+        0.964,
+        0.965
+      ]
+    }
+  },
+  "comparison_png": "nca_outputs/2026-12-11-05:04:33_fortress_wall_gate_From_Scratch/fortress_wall_gate_From_Scratch_comparison.png",
+  "source_run": "2026-12-11-05:04:33_fortress_wall_gate_From_Scratch"
+}

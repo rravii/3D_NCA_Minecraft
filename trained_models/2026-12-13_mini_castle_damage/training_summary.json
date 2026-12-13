@@ -1,0 +1,81 @@
+{
+  "name": "mini_castle_Damage_From_Scratch",
+  "nbt": "artefact_nca/data/structs_dataset/nbts/mini_castle.nbt",
+  "epochs": 20000,
+  "finished": "2026-12-13T14:11:26",
+  "last_train_metrics": {
+    "loss": 0.6187158226966858,
+    "iou_loss": 0.05088387429714203,
+    "gradient_norm": 3.066563844680786,
+    "lr": 0.00013532174948276067,
+    "rollbacks": 0.0,
+    "rollout_steps": 48.0
+  },
+  "checkpoint_dir": "checkpoints/2026-12-13-12:27:34_mini_castle_Damage_From_Scratch",
+  "final_checkpoint": "checkpoints/2026-12-13-12:27:34_mini_castle_Damage_From_Scratch/checkpoints/final",
+  "eval": {
+    "48": {
+      "iou": 0.9148,
+      "iou_std": 0.0215,
+      "class_acc": 0.8867,
+      "fill_ratio": 0.983,
+      "dead": 0,
+      "per_seed_iou": [
+        0.893,
+        0.95,
+        0.923,
+        0.922,
+        0.935,
+        0.889,
+        0.906,
+        0.9
+      ]
+    },
+    "64": {
+      "iou": 0.9771,
+      "iou_std": 0.0125,
+      "class_acc": 0.9686,
+      "fill_ratio": 1.012,
+      "dead": 0,
+      "per_seed_iou": [
+        0.977,
+        0.986,
+        0.989,
+        0.98,
+        0.983,
+        0.967,
+        0.983,
+        0.951
+      ]
+    },
+    "100": {
+      "iou": 0.984,
+      "iou_std": 0.0096,
+      "class_acc": 0.9758,
+      "fill_ratio": 1.006,
+      "dead": 0,
+      "per_seed_iou": [
+        0.984,
+        0.993,
+        0.993,
+        0.985,
+        0.987,
+        0.971,
+        0.991,
+        0.968
+      ]
+    }
+  },
+  "damage_test": {
+    "radius": 4,
+    "grow_steps": 64,
+    "regrow_steps": 64,
+    "iou_before": 0.9771,
+    "iou_damaged": 0.8959,
+    "iou_after": 0.9684,
+    "class_acc_before": 0.9686,
+    "class_acc_after": 0.9595,
+    "recovered": 0.893
+  },
+  "comparison_png": "nca_outputs/2026-12-13-12:27:34_mini_castle_Damage_From_Scratch/mini_castle_Damage_From_Scratch_comparison.png"
+}

@@ -1,0 +1,94 @@
+# Models shown in docs/index.html. Run `python export_viewer.py` after editing.
+#   checkpoint: .pt file; the YAML config saved next to it is read as well
+#   status:     good | failed | reference (shown as groups in the page)
+#   The scores in the page are computed by export_viewer.py, not copied from here.
+models:
+  - id: fortress_wall_gate
+    title: Fortress wall gate
+    status: good
+    trained: 2026-12-11, 20,000 iterations from scratch
+    checkpoint: trained_models/2026-12-11_fortress_wall_gate/fortress_wall_gate_From_Scratch.pt
+    summary: Grows the whole gate from one cell and keeps it stable.
+    details: >-
+      Improved recipe (48–64 steps per rollout, air loss near the structure only,
+      soft-IoU 0.5, two seed resets per batch). The earlier run on the same target with the
+      old recipe lost 2 of 8 seeds; this one loses none.
+
+  - id: mini_castle_damage
+    title: Mini castle (damage-trained)
+    status: good
+    trained: 2026-12-13, 20,000 iterations from scratch with damage
+    checkpoint: trained_models/2026-12-13_mini_castle_damage/mini_castle_Damage_From_Scratch.pt
+    summary: Trained to regrow. Grows back about 90% of a cut of the size it trained on.
+    details: >-
+      First model trained with damage from scratch: in every batch a sphere is cut out of
+      2 samples (radius 4 on its 20×20×20 grid). 35 block types. Click on the castle to
+      cut a hole and watch it regrow. Cuts bigger than in training (radius 6) regrow only
+      about 70%.
+
+  - id: fortress_wall_gate_damage_finetune
+    title: Fortress wall gate (damage fine-tune)
+    status: good
+    trained: 2026-12-13, fortress model above + 10,000 iterations with damage
+    checkpoint: trained_models/2026-12-13_fortress_wall_gate_damage_finetune/fortress_wall_gate_Damage_Finetune.pt
+    summary: Regrows more of a cut than the original fortress, but grows slightly worse.
+    details: >-
+      The fortress model above, fine-tuned with damage (radius 6 cuts, learning rate
+      0.0001, batch 8). Over 6 damage tests it regrew 81% of the cut against 72% for the
+      original, but it starts from IoU 0.945 instead of 0.966, so it ends slightly lower.
+      A damage run on the fortress from scratch collapsed before the rollback fix was added.
+
+  - id: pixl_apartmentblock
+    title: Apartment block
+    status: good
+    trained: 2026-12-11, 20,000 iterations from scratch
+    checkpoint: trained_models/2026-12-11_pixl_apartmentblock/pixl_apartmentblock_From_Scratch.pt
+    summary: 49 different block types, almost all placed correctly.
+    details: >-
+      Same recipe and model size as the fortress run. The largest number of block types
+      of the trained structures, including small details such as doors, pressure plates
+      and flower pots.
+
+  - id: extra_dark_oak
+    title: Dark oak tree
+    status: good
+    trained: 2026-12-10, 20,000 iterations from scratch
+    checkpoint: trained_models/2026-12-10_extra_dark_oak/Extra_dark_oak_From_Scratch.pt
+    summary: The hardest target. Shape is right, the leaf gaps are only partly reproduced.
+    details: >-
+      First run with the improved recipe. Over-growth of the canopy dropped from 1.9× to
+      about 1.3× the target volume, the same level as the authors' model. The scattered,
+      near-random leaf pattern is hard for an NCA that only sees its 3×3×3 neighbourhood.
+
+  - id: failed_fortress_wall_gate
+    title: Fortress wall gate (old recipe)
+    status: failed
+    trained: 2026-12-07, 20,000 iterations from scratch
+    checkpoint: trained_models/failed_2026-12-07_fortress_wall_gate/Fortress_Wall_Gate_From_Scratch.pt
+    summary: Some seeds die out, and many blocks get the wrong type.
+    details: >-
+      Old recipe: rollout curriculum from 24 steps, soft-IoU 0.2, one seed reset per batch,
+      10 hidden channels and a [32, 32] update network. Press "Regrow from seed" a few
+      times: some growths die before they finish.
+
+  - id: failed_extra_dark_oak
+    title: Dark oak tree (old recipe + fine-tune)
+    status: failed
+    trained: 2026-12-07, 10,000 + 5,000 iterations
+    checkpoint: trained_models/failed_2026-12-07_extra_dark_oak_soft_finetune/Extra_Dark_Oak_Soft_Finetune.pt
+    summary: The canopy grows into a solid blob.
+    details: >-
+      Old recipe with soft-IoU, then fine-tuned for 5,000 more iterations. The air loss was
+      averaged over the whole 30×30×30 grid, so filling the gaps between leaves cost almost
+      nothing. Fine-tuning did not fix it; restricting the air loss to the area near the
+      structure did (see the dark oak tree above).
+
+  - id: authors_extra_dark_oak
+    title: Dark oak tree (authors' model)
+    status: reference
+    trained: Pretrained model from the original repository
+    checkpoint: pretrained_models/Extra_dark_oak/Extra_dark_oak.pt
+    summary: For comparison with the tree trained here.
+    details: >-
+      Trained by the authors of the paper with their original code. It scores higher at
+      64 steps, but its shape degrades when it keeps growing longer than it was trained for.
